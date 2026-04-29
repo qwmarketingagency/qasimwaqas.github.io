@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Qasim Waqas — Link Building & Guest Post Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2eb;
+    --accent: #c8f557;
+    --accent2: #57f5c8;
+    --gray: #1a1a1a;
+    --gray2: #2a2a2a;
+    --muted: #888;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #1f1f1f;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(200,245,87,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(87,245,200,0.05) 0%, transparent 60%);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gray2);
+    border: 1px solid #333;
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 .line2 { color: var(--accent); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 14px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: scale(1.04); background: #d4f96a; }
+  .btn-ghost {
+    color: var(--white);
+    font-size: 0.9rem;
+    padding: 14px 28px;
+    border: 1px solid #333;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute; right: 2.5rem; bottom: 5rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+    text-align: right;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* SECTIONS */
+  section { padding: 6rem 2.5rem; }
+  .section-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  /* PLACEMENTS */
+  #placements { background: var(--gray); }
+  .placements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: #222;
+    border: 1px solid #222;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .placement-card {
+    background: var(--gray);
+    padding: 1.8rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .placement-card:hover { background: #202020; }
+  .placement-domain {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+  .placement-domain.big { font-size: 1.2rem; color: var(--accent); }
+  .placement-meta { font-size: 0.8rem; color: var(--muted); }
+  .da-badge {
+    display: inline-block;
+    background: rgba(200,245,87,0.1);
+    border: 1px solid rgba(200,245,87,0.2);
+    color: var(--accent);
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-top: 8px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--gray);
+    border: 1px solid #222;
+    border-radius: 16px;
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(200,245,87,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .service-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* REVIEW */
+  #review { background: var(--gray); }
+  .review-box {
+    background: var(--black);
+    border: 1px solid #222;
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 700px;
+    position: relative;
+  }
+  .review-quote {
+    font-size: 4rem;
+    color: var(--accent);
+    font-family: var(--font-display);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .review-text {
+    font-size: 1.15rem;
+    color: var(--white);
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .review-author { font-size: 0.85rem; color: var(--muted); }
+  .stars { color: #fbbf24; font-size: 1rem; margin-bottom: 0.5rem; letter-spacing: 2px; }
+  .upwork-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(20,187,108,0.1);
+    border: 1px solid rgba(20,187,108,0.25);
+    color: #14bb6c;
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-top: 1rem;
+    font-weight: 500;
+  }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-inner { max-width: 600px; margin: 0 auto; }
+  .contact-methods {
+    display: flex; flex-direction: column; gap: 1rem;
+    margin: 2.5rem 0;
+    text-align: left;
+  }
+  .contact-row {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--gray);
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    text-decoration: none;
+    color: var(--white);
+    transition: border-color 0.2s;
+  }
+  .contact-row:hover { border-color: var(--accent); }
+  .contact-icon { font-size: 1.2rem; width: 36px; text-align: center; }
+  .contact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-value { font-size: 0.95rem; font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid #1a1a1a;
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: var(--muted);
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.2rem 4rem; }
+    .hero-stats { display: none; }
+    section { padding: 4rem 1.2rem; }
+    .review-box { padding: 2rem 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Q<span>.</span>Waqas</div>
+  <ul class="nav-links">
+    <li><a href="#placements">Placements</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#review">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Available for new projects</div>
+  <h1>
+    Link Building<br>
+    <span class="line2">&amp; Guest Post</span><br>
+    Expert
+  </h1>
+  <p class="hero-sub">
+    I help SaaS, e-commerce, and agencies rank on Google with high-authority guest posts on real editorial sites — DR 40 to 70+. No PBNs. No spam. Just results.
+  </p>
+  <div class="hero-cta">
+    <a href="mailto:qwmarketingagency@gmail.com" class="btn-primary">Get in Touch</a>
+    <a href="#placements" class="btn-ghost">View Placements</a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Upwork Rating</div>
+    </div>
+    <div>
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Projects Done</div>
+    </div>
+    <div>
+      <div class="stat-num">DR70+</div>
+      <div class="stat-label">Top Placement</div>
+    </div>
+  </div>
+</section>
+
+<section id="placements">
+  <span class="section-tag">Real placements</span>
+  <h2 class="section-title fade-up">Where I've<br>placed links</h2>
+  <p class="section-sub fade-up">These are real editorial sites where I have successfully placed guest posts and backlinks for clients.</p>
+
+  <div class="placements-grid fade-up">
+    <div class="placement-card">
+      <div class="placement-domain big">MSN.com</div>
+      <div class="placement-meta">Microsoft's global news network</div>
+      <span class="da-badge">DA 90+</span>
+    </div>
+    <div class="placement-card">
+      <div class="placement-domain">LAWeekly.com</div>
+      <div class="placement-meta">Los Angeles media publication</div>
+      <span class="da-badge">DA 70+</span>
+    </div>
+    <div class="placement-card">
+      <div class="placement-domain">SafeSearchKids.com</div>
+      <div class="placement-meta">Education & family niche</div>
+      <span class="da-badge">DA 70+</span>
+    </div>
+    <div class="placement-card">
+      <div class="placement-domain">StartMotionMedia.com</div>
+      <div class="placement-meta">Marketing & creative industry</div>
+      <span class="da-badge">DA 60+</span>
+    </div>
+    <div class="placement-card">
+      <div class="placement-domain">NYWeekly.com</div>
+      <div class="placement-meta">New York digital publication</div>
+      <span class="da-badge">DA 55+</span>
+    </div>
+    <div class="placement-card">
+      <div class="placement-domain">Psychreg.org</div>
+      <div class="placement-meta">Psychology & mental health</div>
+      <span class="da-badge">DA 50+</span>
+    </div>
+    <div class="placement-card">
+      <div class="placement-domain">USInsider.com</div>
+      <div class="placement-meta">US news & business</div>
+      <span class="da-badge">DA 50+</span>
+    </div>
+    <div class="placement-card">
+      <div class="placement-domain">TechGuide.com.au</div>
+      <div class="placement-meta">Australian tech publication</div>
+      <span class="da-badge">DA 55+</span>
+    </div>
+    <div class="placement-card">
+      <div class="placement-domain">LAWire.com</div>
+      <div class="placement-meta">Legal & business news</div>
+      <span class="da-badge">DA 45+</span>
+    </div>
+    <div class="placement-card" style="background: rgba(200,245,87,0.04); border: 1px solid rgba(200,245,87,0.15);">
+      <div class="placement-domain" style="color: var(--accent);">+ Many More</div>
+      <div class="placement-meta">Across tech, finance, health,<br>marketing & lifestyle niches</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <span class="section-tag">What I offer</span>
+  <h2 class="section-title fade-up">Services</h2>
+  <p class="section-sub fade-up">White-hat only. Every placement is on a real site with real traffic — not a PBN.</p>
+
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-icon">📝</div>
+      <div class="service-title">Guest Post Placements</div>
+      <div class="service-desc">High-authority editorial placements on DR 40–70+ sites. Real traffic, real editorial standards. Niche-matched to your industry.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔗</div>
+      <div class="service-title">Link Building Campaigns</div>
+      <div class="service-desc">Manual outreach-based link acquisition. No spam, no shortcuts. Scalable campaigns for SaaS, e-commerce, and agencies.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏷️</div>
+      <div class="service-title">White-Label for Agencies</div>
+      <div class="service-desc">Bulk placements under your brand. Full reports you can forward directly to your clients. Fast turnaround, clean delivery.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <div class="service-title">Backlink Audit & Gap Analysis</div>
+      <div class="service-desc">Compare your backlink profile against top competitors. Find exactly what links you need to outrank them.</div>
+    </div>
+  </div>
+</section>
+
+<section id="review">
+  <span class="section-tag">Client feedback</span>
+  <h2 class="section-title fade-up">What clients say</h2>
+
+  <div class="review-box fade-up">
+    <div class="review-quote">"</div>
+    <div class="stars">★★★★★</div>
+    <p class="review-text">
+      It's a pleasure to work with him. Muhammad provides quality links for sites, where articles can be published and also he works promptly adhering to the instructions given. I have worked with him for over 4 projects now and would recommend him to anyone looking for SEO and link works.
+    </p>
+    <div class="review-author">Verified Client — UK Based</div>
+    <div class="upwork-badge">✓ Verified on Upwork · 5.0 Rating · 4 Projects</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <span class="section-tag">Let's work together</span>
+    <h2 class="section-title fade-up">Ready to rank<br>higher on Google?</h2>
+    <p class="section-sub fade-up" style="margin: 0 auto 0; text-align:center;">Send me a message and I'll get back to you within 24 hours with a custom plan for your site.</p>
+
+    <div class="contact-methods fade-up">
+      <a href="mailto:qwmarketingagency@gmail.com" class="contact-row">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Business Email</div>
+          <div class="contact-value">qwmarketingagency@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://wa.me/923260243121" class="contact-row">
+        <span class="contact-icon">💬</span>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">+92 326 0243121</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/muhammad-qasim-waqas-498828278" class="contact-row">
+        <span class="contact-icon">💼</span>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">Muhammad Qasim Waqas</div>
+        </div>
+      </a>
+    </div>
+
+    <a href="mailto:qwmarketingagency@gmail.com" class="btn-primary" style="font-size:1rem; padding: 16px 40px;">Start a Conversation →</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2025 Muhammad Qasim Waqas — Link Building & Guest Post Expert</div>
+  <div>Pakistan 🇵🇰 · Serving clients worldwide</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
